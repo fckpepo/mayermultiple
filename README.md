@@ -1,8 +1,8 @@
 # Mayer Multiple 🟠 EN (PT-BR version available down on the page)
 
-![Versão](https://img.shields.io/badge/versão-0.0.1-blue)
-![Status](https://img.shields.io/badge/status-pré--alpha-orange)
-![Licença](https://img.shields.io/badge/licença-GNU%20GPL%20v3-green)
+![Version](https://img.shields.io/badge/v-0.0.1-blue)
+![Status](https://img.shields.io/badge/status-pre--alpha-orange)
+![License](https://img.shields.io/badge/license-GNU%20GPL%20v3-green)
 
 ![Mayer Multiple Banner](https://via.placeholder.com/1200x400.png?text=Mayer+Multiple+-+Sua+Ferramenta+de+Análise+do+Bitcoin) 
 *A Simple Tool to Analyze Bitcoin with the Mayer Multiple*
