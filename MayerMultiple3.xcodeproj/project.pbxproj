@@ -1,0 +1,779 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		980F14B22D9315EB003C1255 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 980F14B12D9315EB003C1255 /* WidgetKit.framework */; };
+		980F14B42D9315EB003C1255 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 980F14B32D9315EB003C1255 /* SwiftUI.framework */; };
+		980F14C32D9315EC003C1255 /* MayerMultipleWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 980F14AF2D9315EB003C1255 /* MayerMultipleWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		980F14C12D9315EC003C1255 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98C41A202D9218CE00B187EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 980F14AE2D9315EB003C1255;
+			remoteInfo = Widget1Extension;
+		};
+		98C41A3A2D9218CF00B187EB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98C41A202D9218CE00B187EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 98C41A272D9218CE00B187EB;
+			remoteInfo = MayerMultiple3;
+		};
+		98C41A442D9218CF00B187EB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98C41A202D9218CE00B187EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 98C41A272D9218CE00B187EB;
+			remoteInfo = MayerMultiple3;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		980F14C42D9315EC003C1255 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				980F14C32D9315EC003C1255 /* MayerMultipleWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		980F14AF2D9315EB003C1255 /* MayerMultipleWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MayerMultipleWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		980F14B12D9315EB003C1255 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		980F14B32D9315EB003C1255 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		980F14C92D93175E003C1255 /* Widget1Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget1Extension.entitlements; sourceTree = "<group>"; };
+		98C41A282D9218CE00B187EB /* MayerMultiple3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MayerMultiple3.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		98C41A392D9218CF00B187EB /* MayerMultiple3Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MayerMultiple3Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		98C41A432D9218CF00B187EB /* MayerMultiple3UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MayerMultiple3UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		98C41A572D9218ED00B187EB /* Exceptions for "MayerMultiple3" folder in "MayerMultiple3" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 98C41A272D9218CE00B187EB /* MayerMultiple3 */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		98C41A2A2D9218CE00B187EB /* MayerMultiple3 */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				98C41A572D9218ED00B187EB /* Exceptions for "MayerMultiple3" folder in "MayerMultiple3" target */,
+			);
+			path = MayerMultiple3;
+			sourceTree = "<group>";
+		};
+		98C41A3C2D9218CF00B187EB /* MayerMultiple3Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MayerMultiple3Tests;
+			sourceTree = "<group>";
+		};
+		98C41A462D9218CF00B187EB /* MayerMultiple3UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MayerMultiple3UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		980F14AC2D9315EB003C1255 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				980F14B42D9315EB003C1255 /* SwiftUI.framework in Frameworks */,
+				980F14B22D9315EB003C1255 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A252D9218CE00B187EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A362D9218CF00B187EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A402D9218CF00B187EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		980F14B02D9315EB003C1255 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				980F14B12D9315EB003C1255 /* WidgetKit.framework */,
+				980F14B32D9315EB003C1255 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		98C41A1F2D9218CE00B187EB = {
+			isa = PBXGroup;
+			children = (
+				980F14C92D93175E003C1255 /* Widget1Extension.entitlements */,
+				98C41A2A2D9218CE00B187EB /* MayerMultiple3 */,
+				98C41A3C2D9218CF00B187EB /* MayerMultiple3Tests */,
+				98C41A462D9218CF00B187EB /* MayerMultiple3UITests */,
+				980F14B02D9315EB003C1255 /* Frameworks */,
+				98C41A292D9218CE00B187EB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		98C41A292D9218CE00B187EB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				98C41A282D9218CE00B187EB /* MayerMultiple3.app */,
+				98C41A392D9218CF00B187EB /* MayerMultiple3Tests.xctest */,
+				98C41A432D9218CF00B187EB /* MayerMultiple3UITests.xctest */,
+				980F14AF2D9315EB003C1255 /* MayerMultipleWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		980F14AE2D9315EB003C1255 /* MayerMultipleWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 980F14C72D9315EC003C1255 /* Build configuration list for PBXNativeTarget "MayerMultipleWidget" */;
+			buildPhases = (
+				980F14AB2D9315EB003C1255 /* Sources */,
+				980F14AC2D9315EB003C1255 /* Frameworks */,
+				980F14AD2D9315EB003C1255 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MayerMultipleWidget;
+			packageProductDependencies = (
+			);
+			productName = Widget1Extension;
+			productReference = 980F14AF2D9315EB003C1255 /* MayerMultipleWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		98C41A272D9218CE00B187EB /* MayerMultiple3 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98C41A4D2D9218CF00B187EB /* Build configuration list for PBXNativeTarget "MayerMultiple3" */;
+			buildPhases = (
+				98C41A242D9218CE00B187EB /* Sources */,
+				98C41A252D9218CE00B187EB /* Frameworks */,
+				98C41A262D9218CE00B187EB /* Resources */,
+				980F14C42D9315EC003C1255 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				980F14C22D9315EC003C1255 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				98C41A2A2D9218CE00B187EB /* MayerMultiple3 */,
+			);
+			name = MayerMultiple3;
+			packageProductDependencies = (
+			);
+			productName = MayerMultiple3;
+			productReference = 98C41A282D9218CE00B187EB /* MayerMultiple3.app */;
+			productType = "com.apple.product-type.application";
+		};
+		98C41A382D9218CF00B187EB /* MayerMultiple3Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98C41A502D9218CF00B187EB /* Build configuration list for PBXNativeTarget "MayerMultiple3Tests" */;
+			buildPhases = (
+				98C41A352D9218CF00B187EB /* Sources */,
+				98C41A362D9218CF00B187EB /* Frameworks */,
+				98C41A372D9218CF00B187EB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				98C41A3B2D9218CF00B187EB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				98C41A3C2D9218CF00B187EB /* MayerMultiple3Tests */,
+			);
+			name = MayerMultiple3Tests;
+			packageProductDependencies = (
+			);
+			productName = MayerMultiple3Tests;
+			productReference = 98C41A392D9218CF00B187EB /* MayerMultiple3Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		98C41A422D9218CF00B187EB /* MayerMultiple3UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98C41A532D9218CF00B187EB /* Build configuration list for PBXNativeTarget "MayerMultiple3UITests" */;
+			buildPhases = (
+				98C41A3F2D9218CF00B187EB /* Sources */,
+				98C41A402D9218CF00B187EB /* Frameworks */,
+				98C41A412D9218CF00B187EB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				98C41A452D9218CF00B187EB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				98C41A462D9218CF00B187EB /* MayerMultiple3UITests */,
+			);
+			name = MayerMultiple3UITests;
+			packageProductDependencies = (
+			);
+			productName = MayerMultiple3UITests;
+			productReference = 98C41A432D9218CF00B187EB /* MayerMultiple3UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98C41A202D9218CE00B187EB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					980F14AE2D9315EB003C1255 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					98C41A272D9218CE00B187EB = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					98C41A382D9218CF00B187EB = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 98C41A272D9218CE00B187EB;
+					};
+					98C41A422D9218CF00B187EB = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 98C41A272D9218CE00B187EB;
+					};
+				};
+			};
+			buildConfigurationList = 98C41A232D9218CE00B187EB /* Build configuration list for PBXProject "MayerMultiple3" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 98C41A1F2D9218CE00B187EB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 98C41A292D9218CE00B187EB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				98C41A272D9218CE00B187EB /* MayerMultiple3 */,
+				98C41A382D9218CF00B187EB /* MayerMultiple3Tests */,
+				98C41A422D9218CF00B187EB /* MayerMultiple3UITests */,
+				980F14AE2D9315EB003C1255 /* MayerMultipleWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		980F14AD2D9315EB003C1255 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A262D9218CE00B187EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A372D9218CF00B187EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A412D9218CF00B187EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		980F14AB2D9315EB003C1255 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A242D9218CE00B187EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A352D9218CF00B187EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C41A3F2D9218CF00B187EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		980F14C22D9315EC003C1255 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 980F14AE2D9315EB003C1255 /* MayerMultipleWidget */;
+			targetProxy = 980F14C12D9315EC003C1255 /* PBXContainerItemProxy */;
+		};
+		98C41A3B2D9218CF00B187EB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 98C41A272D9218CE00B187EB /* MayerMultiple3 */;
+			targetProxy = 98C41A3A2D9218CF00B187EB /* PBXContainerItemProxy */;
+		};
+		98C41A452D9218CF00B187EB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 98C41A272D9218CE00B187EB /* MayerMultiple3 */;
+			targetProxy = 98C41A442D9218CF00B187EB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		980F14C52D9315EC003C1255 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = Widget1Extension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MRCMSGDFRV;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget1/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Widget1;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3.Widget1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		980F14C62D9315EC003C1255 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = Widget1Extension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MRCMSGDFRV;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget1/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Widget1;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3.Widget1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		98C41A4B2D9218CF00B187EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		98C41A4C2D9218CF00B187EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		98C41A4E2D9218CF00B187EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = MayerMultiple3/MayerMultiple3.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MayerMultiple3/Preview Content\"";
+				DEVELOPMENT_TEAM = MRCMSGDFRV;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MayerMultiple3/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mayer Multiple";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 0.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Debug;
+		};
+		98C41A4F2D9218CF00B187EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = MayerMultiple3/MayerMultiple3.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MayerMultiple3/Preview Content\"";
+				DEVELOPMENT_TEAM = MRCMSGDFRV;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MayerMultiple3/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mayer Multiple";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 0.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Release;
+		};
+		98C41A512D9218CF00B187EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MayerMultiple3.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MayerMultiple3";
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Debug;
+		};
+		98C41A522D9218CF00B187EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MayerMultiple3.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MayerMultiple3";
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Release;
+		};
+		98C41A542D9218CF00B187EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = MayerMultiple3;
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Debug;
+		};
+		98C41A552D9218CF00B187EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = MayerMultiple3;
+				XROS_DEPLOYMENT_TARGET = 2.2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		980F14C72D9315EC003C1255 /* Build configuration list for PBXNativeTarget "MayerMultipleWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				980F14C52D9315EC003C1255 /* Debug */,
+				980F14C62D9315EC003C1255 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98C41A232D9218CE00B187EB /* Build configuration list for PBXProject "MayerMultiple3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				98C41A4B2D9218CF00B187EB /* Debug */,
+				98C41A4C2D9218CF00B187EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98C41A4D2D9218CF00B187EB /* Build configuration list for PBXNativeTarget "MayerMultiple3" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				98C41A4E2D9218CF00B187EB /* Debug */,
+				98C41A4F2D9218CF00B187EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98C41A502D9218CF00B187EB /* Build configuration list for PBXNativeTarget "MayerMultiple3Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				98C41A512D9218CF00B187EB /* Debug */,
+				98C41A522D9218CF00B187EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98C41A532D9218CF00B187EB /* Build configuration list for PBXNativeTarget "MayerMultiple3UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				98C41A542D9218CF00B187EB /* Debug */,
+				98C41A552D9218CF00B187EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98C41A202D9218CE00B187EB /* Project object */;
+}
