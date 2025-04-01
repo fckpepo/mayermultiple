@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		98CBD06B2D9B865300B3E26B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 98CBD06A2D9B865300B3E26B /* Localizable.xcstrings */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		98C41A3A2D9218CF00B187EB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -41,6 +45,7 @@
 		98C41A282D9218CE00B187EB /* MayerMultiple3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MayerMultiple3.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		98C41A392D9218CF00B187EB /* MayerMultiple3Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MayerMultiple3Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98C41A432D9218CF00B187EB /* MayerMultiple3UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MayerMultiple3UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		98CBD06A2D9B865300B3E26B /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -110,6 +115,7 @@
 		98C41A1F2D9218CE00B187EB = {
 			isa = PBXGroup;
 			children = (
+				98CBD06A2D9B865300B3E26B /* Localizable.xcstrings */,
 				98C41A2A2D9218CE00B187EB /* MayerMultiple3 */,
 				98C41A3C2D9218CF00B187EB /* MayerMultiple3Tests */,
 				98C41A462D9218CF00B187EB /* MayerMultiple3UITests */,
@@ -224,11 +230,12 @@
 				};
 			};
 			buildConfigurationList = 98C41A232D9218CE00B187EB /* Build configuration list for PBXProject "MayerMultiple3" */;
-			developmentRegion = en;
+			developmentRegion = "pt-BR";
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = 98C41A1F2D9218CE00B187EB;
 			minimizedProjectReferenceProxies = 1;
@@ -249,6 +256,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				98CBD06B2D9B865300B3E26B /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -363,6 +371,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -417,6 +426,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
@@ -450,7 +460,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 0.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -493,7 +503,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 0.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = peitx0.MayerMultiple3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;

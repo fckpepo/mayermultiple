@@ -12,7 +12,7 @@ struct ContentView: View {
     @State private var btcUSD: Double = 0.0
     @State private var btcBRL: Double = 0.0
     @State private var mayerMultiple: Double = 0.0
-    @State private var recommendation: String = "Loading..."
+    @State private var recommendation: String = NSLocalizedString("value.loading", comment: "Texto exibido enquanto os dados estão carregando")
     @State private var lastUpdated: Date? = nil
     @State private var isLoading: Bool = false
     @State private var errorMessage: String? = nil
@@ -21,7 +21,7 @@ struct ContentView: View {
     @State private var cachedBtcUSD: Double = 0.0
     @State private var cachedBtcBRL: Double = 0.0
     @State private var cachedMayerMultiple: Double = 0.0
-    @State private var cachedRecommendation: String = "Loading..."
+    @State private var cachedRecommendation: String = NSLocalizedString("value.loading", comment: "Texto exibido enquanto os dados estão carregando")
     @State private var cachedLastUpdated: Date? = nil
     
     // Detecta o modo claro/escuro
@@ -45,7 +45,7 @@ struct ContentView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     // Título
-                    Text("Mayer Multiple")
+                    Text(NSLocalizedString("title.mayer_multiple", comment: "Título do app"))
                         .font(.largeTitle)
                         .fontWeight(.bold)
                         .multilineTextAlignment(.center)
@@ -53,7 +53,7 @@ struct ContentView: View {
                         .padding(.top, 60)
                     
                     if let cachedLastUpdated = cachedLastUpdated {
-                        Text("atualizado em \(formattedDate(cachedLastUpdated))")
+                        Text(String(format: NSLocalizedString("label.last_updated", comment: "Data da última atualização"), formattedDate(cachedLastUpdated)))
                             .font(.caption)
                             .foregroundColor(Color(hex: "#B0B0B0"))
                             .padding(.top, 0)
@@ -62,37 +62,37 @@ struct ContentView: View {
                     
                     // Dados
                     Group {
-                        Text("BTC/USD")
+                        Text(NSLocalizedString("label.btc_usd", comment: "Rótulo para preço em USD"))
                             .font(.headline)
                             .foregroundColor(labelColor)
-                        Text(btcUSD == 0.0 ? "Loading..." : String(format: "$%.0f", btcUSD))
+                        Text(btcUSD == 0.0 ? NSLocalizedString("value.loading", comment: "Texto exibido enquanto os dados estão carregando") : String(format: "$%.0f", btcUSD))
                             .font(.title2)
                             .foregroundColor(Color(hex: "#666666"))
                         
                         Divider()
                             .background(Color(hex: "#D3D3D3"))
                         
-                        Text("BTC/BRL")
+                        Text(NSLocalizedString("label.btc_brl", comment: "Rótulo para preço em BRL"))
                             .font(.headline)
                             .foregroundColor(labelColor)
-                        Text(btcBRL == 0.0 ? "Loading..." : String(format: "R$%.0f", btcBRL))
+                        Text(btcBRL == 0.0 ? NSLocalizedString("value.loading", comment: "Texto exibido enquanto os dados estão carregando") : String(format: "R$%.0f", btcBRL))
                             .font(.title2)
                             .foregroundColor(Color(hex: "#666666"))
                         
                         Divider()
                             .background(Color(hex: "#D3D3D3"))
                         
-                        Text("Mayer Multiple")
+                        Text(NSLocalizedString("label.mayer_multiple", comment: "Rótulo para Mayer Multiple"))
                             .font(.headline)
                             .foregroundColor(labelColor)
-                        Text(mayerMultiple == 0.0 ? "Loading..." : String(format: "%.2f", mayerMultiple))
+                        Text(mayerMultiple == 0.0 ? NSLocalizedString("value.loading", comment: "Texto exibido enquanto os dados estão carregando") : String(format: "%.2f", mayerMultiple))
                             .font(.title2)
                             .foregroundColor(Color(hex: "#666666"))
                         
                         Divider()
                             .background(Color(hex: "#D3D3D3"))
                         
-                        Text(recommendation == "HOLD" ? "HODL" : recommendation)
+                        Text(recommendation == "HOLD" ? NSLocalizedString("recommendation.hodl", comment: "Recomendação HODL") : recommendation)
                             .font(.title2)
                             .foregroundColor(recommendation == "BUY" ? Color(hex: "#00FF00") : recommendation == "SELL" ? Color(hex: "#FF0000") : Color(hex: "#FFA500"))
                     }
@@ -152,7 +152,7 @@ struct ContentView: View {
             let movingAverage = prices.reduce(0, +) / Double(prices.count)
             
             mayerMultiple = btcUSD / movingAverage
-            recommendation = mayerMultiple < 1.0 ? "BUY" : mayerMultiple > 2.4 ? "SELL" : "HODL"
+            recommendation = mayerMultiple < 1.0 ? NSLocalizedString("recommendation.buy", comment: "Recomendação BUY") : mayerMultiple > 2.4 ? NSLocalizedString("recommendation.sell", comment: "Recomendação SELL") : NSLocalizedString("recommendation.hodl", comment: "Recomendação HODL")
             lastUpdated = Date()
             
             // Atualiza o cache
@@ -163,10 +163,10 @@ struct ContentView: View {
             cachedLastUpdated = lastUpdated
         } catch let error as URLError {
             print("Erro de URL: \(error.localizedDescription), código: \(error.code)")
-            errorMessage = "Falha ao atualizar. Mostrando dados da última atualização, feita em  \(formattedDate(cachedLastUpdated ?? Date()))."
+            errorMessage = String(format: NSLocalizedString("error.failed_to_update", comment: "Mensagem de erro ao falhar na atualização"), formattedDate(cachedLastUpdated ?? Date()))
         } catch {
             print("Erro ao buscar dados: \(error)")
-            errorMessage = "Falha ao atualizar. Mostrando dados da última atualização, feita em  \(formattedDate(cachedLastUpdated ?? Date()))."
+            errorMessage = String(format: NSLocalizedString("error.failed_to_update", comment: "Mensagem de erro ao falhar na atualização"), formattedDate(cachedLastUpdated ?? Date()))
         }
     }
     
@@ -210,4 +210,3 @@ extension Color {
         )
     }
 }
-// FIM
