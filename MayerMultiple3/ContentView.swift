@@ -8,96 +8,95 @@ struct HistoricalData: Codable {
     let prices: [[Double]]
 }
 
+class CryptoService {
+    private let session = URLSession.shared
+    private let userAgent = "MayerMultiple2/1.0 (iOS)"
+    
+    func fetchCurrentPrice() async throws -> CryptoData {
+        let url = URL(string: "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,brl")!
+        var request = URLRequest(url: url)
+        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode(CryptoData.self, from: data)
+    }
+    
+    func fetchHistoricalData() async throws -> HistoricalData {
+        let url = URL(string: "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=200&interval=daily")!
+        var request = URLRequest(url: url)
+        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode(HistoricalData.self, from: data)
+    }
+}
+
 struct ContentView: View {
-    @State private var btcUSD: Double = 0.0
-    @State private var btcBRL: Double = 0.0
-    @State private var mayerMultiple: Double = 0.0
-    @State private var recommendation: String = "Loading..."
-    @State private var lastUpdated: Date? = nil
-    @State private var isLoading: Bool = false
+    @State private var data = CryptoState()
+    @State private var isLoading = false
     @State private var errorMessage: String? = nil
     
-    // Variáveis de cache
-    @State private var cachedBtcUSD: Double = 0.0
-    @State private var cachedBtcBRL: Double = 0.0
-    @State private var cachedMayerMultiple: Double = 0.0
-    @State private var cachedRecommendation: String = "Loading..."
-    @State private var cachedLastUpdated: Date? = nil
+    // Persistência com AppStorage
+    @AppStorage("cachedData", store: UserDefaults(suiteName: "group.com.peitx0.MayerMultiple"))
+    private var cachedDataString: String = ""
     
     // Detecta o modo claro/escuro
     @Environment(\.colorScheme) var colorScheme
     
-    // Cores dinâmicas
-    var backgroundColor: Color {
-        colorScheme == .dark ? Color(hex: "#0A0A0A") : Color(hex: "#FFFFFF")
-    }
+    // Cores armazenadas para evitar recomputação
+    @State private var backgroundColor: Color = .white
+    @State private var titleColor: Color = .black
+    @State private var labelColor: Color = .black
     
-    var titleColor: Color {
-        colorScheme == .dark ? Color(hex: "#F3F3F3") : Color(hex: "#000000")
-    }
-    
-    var labelColor: Color {
-        colorScheme == .dark ? Color(hex: "#F3F3F3") : Color(hex: "#000000")
-    }
+    private let service = CryptoService()
     
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
                     // Título
-                    Text("Mayer Multiple")
+                    Text(NSLocalizedString("title.mayer_multiple", comment: "Título do app"))
                         .font(.largeTitle)
                         .fontWeight(.bold)
                         .multilineTextAlignment(.center)
                         .foregroundColor(titleColor)
                         .padding(.top, 60)
                     
-                    if let cachedLastUpdated = cachedLastUpdated {
-                        Text("atualizado em \(formattedDate(cachedLastUpdated))")
+                    if let lastUpdated = data.lastUpdated {
+                        Text(String(format: NSLocalizedString("label.last_updated", comment: "Data da última atualização"), formattedDate(lastUpdated)))
                             .font(.caption)
                             .foregroundColor(Color(hex: "#B0B0B0"))
-                            .padding(.top, 0)
                             .padding(.bottom, 50)
                     }
                     
                     // Dados
                     Group {
-                        Text("BTC/USD")
-                            .font(.headline)
-                            .foregroundColor(labelColor)
-                        Text(btcUSD == 0.0 ? "Loading..." : String(format: "$%.0f", btcUSD))
+                        infoBlock(title: NSLocalizedString("label.btc_usd", comment: ""),
+                                  value: data.btcUSD == 0.0 ? NSLocalizedString("value.loading", comment: "") : String(format: "$%.0f", data.btcUSD))
+                        
+                        Divider().background(Color(hex: "#D3D3D3"))
+                        
+                        infoBlock(title: NSLocalizedString("label.btc_brl", comment: ""),
+                                  value: data.btcBRL == 0.0 ? NSLocalizedString("value.loading", comment: "") : String(format: "R$%.0f", data.btcBRL))
+                        
+                        Divider().background(Color(hex: "#D3D3D3"))
+                        
+                        infoBlock(title: NSLocalizedString("label.mayer_multiple", comment: ""),
+                                  value: data.mayerMultiple == 0.0 ? NSLocalizedString("value.loading", comment: "") : String(format: "%.2f", data.mayerMultiple))
+                        
+                        Divider().background(Color(hex: "#D3D3D3"))
+                        
+                        Text(data.recommendation == "HODL" ? NSLocalizedString("recommendation.hodl", comment: "") : data.recommendation)
                             .font(.title2)
-                            .foregroundColor(Color(hex: "#666666"))
-                        
-                        Divider()
-                            .background(Color(hex: "#D3D3D3"))
-                        
-                        Text("BTC/BRL")
-                            .font(.headline)
-                            .foregroundColor(labelColor)
-                        Text(btcBRL == 0.0 ? "Loading..." : String(format: "R$%.0f", btcBRL))
-                            .font(.title2)
-                            .foregroundColor(Color(hex: "#666666"))
-                        
-                        Divider()
-                            .background(Color(hex: "#D3D3D3"))
-                        
-                        Text("Mayer Multiple")
-                            .font(.headline)
-                            .foregroundColor(labelColor)
-                        Text(mayerMultiple == 0.0 ? "Loading..." : String(format: "%.2f", mayerMultiple))
-                            .font(.title2)
-                            .foregroundColor(Color(hex: "#666666"))
-                        
-                        Divider()
-                            .background(Color(hex: "#D3D3D3"))
-                        
-                        Text(recommendation == "HOLD" ? "HODL" : recommendation)
-                            .font(.title2)
-                            .foregroundColor(recommendation == "BUY" ? Color(hex: "#00FF00") : recommendation == "SELL" ? Color(hex: "#FF0000") : Color(hex: "#FFA500"))
+                            .foregroundColor(data.recommendation == "BUY" ? Color(hex: "#00FF00") :
+                                             data.recommendation == "SELL" ? Color(hex: "#FF0000") : Color(hex: "#FFA500"))
                     }
                     
-                    // Mensagem de erro, se houver
+                    // Mensagem de erro
                     if let errorMessage = errorMessage {
                         Text(errorMessage)
                             .font(.caption)
@@ -113,8 +112,24 @@ struct ContentView: View {
                 await fetchData()
             }
             .task {
+                loadCachedData()
+                setColors()
                 await fetchData()
             }
+            .onChange(of: colorScheme) { _, _ in
+                setColors()
+            }
+        }
+    }
+    
+    func infoBlock(title: String, value: String) -> some View {
+        VStack {
+            Text(title)
+                .font(.headline)
+                .foregroundColor(labelColor)
+            Text(value)
+                .font(.title2)
+                .foregroundColor(Color(hex: "#666666"))
         }
     }
     
@@ -124,49 +139,54 @@ struct ContentView: View {
         defer { isLoading = false }
         
         do {
-            let currentPriceURL = URL(string: "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,brl")!
-            var request = URLRequest(url: currentPriceURL)
-            request.setValue("MayerMultiple2/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
-            let (currentPriceData, urlResponse) = try await URLSession.shared.data(for: request)
+            async let currentPriceTask = service.fetchCurrentPrice()
+            async let historicalTask = service.fetchHistoricalData()
             
-            guard let httpResponse = urlResponse as? HTTPURLResponse, httpResponse.statusCode == 200 else {
-                throw URLError(.badServerResponse)
-            }
+            let currentPriceData = try await currentPriceTask
+            let historicalData = try await historicalTask
             
-            let currentPriceDataDecoded = try JSONDecoder().decode(CryptoData.self, from: currentPriceData)
-            btcUSD = currentPriceDataDecoded.bitcoin["usd"] ?? 0.0
-            btcBRL = currentPriceDataDecoded.bitcoin["brl"] ?? 0.0
+            let btcUSD = currentPriceData.bitcoin["usd"] ?? 0.0
+            let btcBRL = currentPriceData.bitcoin["brl"] ?? 0.0
             
-            let historicalPriceURL = URL(string: "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=200&interval=daily")!
-            var historicalRequest = URLRequest(url: historicalPriceURL)
-            historicalRequest.setValue("MayerMultiple2/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
-            let (historicalData, historicalUrlResponse) = try await URLSession.shared.data(for: historicalRequest)
-            
-            guard let historicalHttpResponse = historicalUrlResponse as? HTTPURLResponse, historicalHttpResponse.statusCode == 200 else {
-                throw URLError(.badServerResponse)
-            }
-            
-            let historicalDataDecoded = try JSONDecoder().decode(HistoricalData.self, from: historicalData)
-            let prices = historicalDataDecoded.prices.map { $0[1] }
+            let prices = historicalData.prices.map { $0[1] }
             guard !prices.isEmpty else { throw URLError(.cannotParseResponse) }
             let movingAverage = prices.reduce(0, +) / Double(prices.count)
             
-            mayerMultiple = btcUSD / movingAverage
-            recommendation = mayerMultiple < 1.0 ? "BUY" : mayerMultiple > 2.4 ? "SELL" : "HODL"
-            lastUpdated = Date()
+            let mayerMultiple = btcUSD / movingAverage
+            let recommendation: String
+            if mayerMultiple < 1.0 {
+                recommendation = NSLocalizedString("recommendation.buy", comment: "")
+            } else if mayerMultiple > 2.4 {
+                recommendation = NSLocalizedString("recommendation.sell", comment: "")
+            } else {
+                recommendation = NSLocalizedString("recommendation.hodl", comment: "")
+            }
             
-            // Atualiza o cache
-            cachedBtcUSD = btcUSD
-            cachedBtcBRL = btcBRL
-            cachedMayerMultiple = mayerMultiple
-            cachedRecommendation = recommendation
-            cachedLastUpdated = lastUpdated
+            let newState = CryptoState(btcUSD: btcUSD, btcBRL: btcBRL, mayerMultiple: mayerMultiple, recommendation: recommendation, lastUpdated: Date())
+            
+            data = newState
+            saveCachedData(newState)
+            
         } catch let error as URLError {
             print("Erro de URL: \(error.localizedDescription), código: \(error.code)")
-            errorMessage = "Falha ao atualizar. Mostrando dados da última atualização, feita em  \(formattedDate(cachedLastUpdated ?? Date()))."
+            errorMessage = String(format: NSLocalizedString("error.failed_to_update", comment: ""), formattedDate(data.lastUpdated ?? Date()))
         } catch {
             print("Erro ao buscar dados: \(error)")
-            errorMessage = "Falha ao atualizar. Mostrando dados da última atualização, feita em  \(formattedDate(cachedLastUpdated ?? Date()))."
+            errorMessage = String(format: NSLocalizedString("error.failed_to_update", comment: ""), formattedDate(data.lastUpdated ?? Date()))
+        }
+    }
+    
+    func loadCachedData() {
+        guard !cachedDataString.isEmpty,
+              let decoded = try? JSONDecoder().decode(CryptoState.self, from: Data(cachedDataString.utf8))
+        else { return }
+        data = decoded
+    }
+    
+    func saveCachedData(_ state: CryptoState) {
+        if let encoded = try? JSONEncoder().encode(state),
+           let jsonString = String(data: encoded, encoding: .utf8) {
+            cachedDataString = jsonString
         }
     }
     
@@ -176,11 +196,11 @@ struct ContentView: View {
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss 'UTC'"
         return formatter.string(from: date)
     }
-}
-
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
+    
+    func setColors() {
+        backgroundColor = colorScheme == .dark ? Color(hex: "#0A0A0A") : Color(hex: "#FFFFFF")
+        titleColor = colorScheme == .dark ? Color(hex: "#F3F3F3") : Color(hex: "#000000")
+        labelColor = colorScheme == .dark ? Color(hex: "#F3F3F3") : Color(hex: "#000000")
     }
 }
 
@@ -192,22 +212,19 @@ extension Color {
         Scanner(string: hex).scanHexInt64(&int)
         let a, r, g, b: UInt64
         switch hex.count {
-        case 3: // RGB (12-bit)
+        case 3:
             (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
-        case 6: // RGB (24-bit)
+        case 6:
             (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
-        case 8: // ARGB (32-bit)
+        case 8:
             (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
         default:
             (a, r, g, b) = (1, 1, 1, 0)
         }
-        self.init(
-            .sRGB,
-            red: Double(r) / 255,
-            green: Double(g) / 255,
-            blue: Double(b) / 255,
-            opacity: Double(a) / 255
-        )
+        self.init(.sRGB,
+                  red: Double(r) / 255,
+                  green: Double(g) / 255,
+                  blue: Double(b) / 255,
+                  opacity: Double(a) / 255)
     }
 }
-// FIM
