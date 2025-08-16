@@ -34,7 +34,7 @@ This app is exclusively for Bitcoin—no other cryptocurrencies are supported, a
 
 Mayer Multiple is currently in a **pre-alpha** stage, meaning it's still under active development but already functional. Here’s what’s planned for the future:
 
-- [ ] **Home Screen Widget**: See the latest recommendation (BUY, SELL, or HODL) directly on your iPhone's home screen.
+- [x] **Home Screen Widget**: See the latest recommendation (BUY, SELL, or HODL) directly on your iPhone's home screen.
 - [ ] **Notifications**: Get alerted when the Mayer Multiple changes, so you never miss an opportunity.
 - [x] **Bitcoin Only**: This app is dedicated to Bitcoin. Other cryptocurrencies will never be supported.
 
