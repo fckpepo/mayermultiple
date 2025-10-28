@@ -1,0 +1,55 @@
+{
+  "fill" : {
+    "solid" : "display-p3:0.99159,0.98423,0.97867,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "generated-image-2.png",
+          "name" : "generated-image-2"
+        },
+        {
+          "fill" : "automatic",
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "Gemini_Generated_Image_2f9rrd2f9rrd2f9r2.png",
+          "name" : "Layer",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              16.4921875,
+              -325.7265625
+            ]
+          }
+        },
+        {
+          "fill" : "automatic",
+          "image-name" : "Gemini_Generated_Image_2f9rrd2f9rrd2f9r.png",
+          "name" : "Gemini_Generated_Image_2f9rrd2f9rrd2f9r",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -21.07421875,
+              226.01953125
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

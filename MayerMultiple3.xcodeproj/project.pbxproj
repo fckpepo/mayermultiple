@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9827D8202E4D32F200E0E311 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9827D81F2E4D32F200E0E311 /* WidgetKit.framework */; };
-		9827D8212E4D32F200E0E311 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 980F14B32D9315EB003C1255 /* SwiftUI.framework */; };
 		9827D8302E4D32F300E0E311 /* MayerMultipleWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9827D81E2E4D32F200E0E311 /* MayerMultipleWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9827D83A2E4D361300E0E311 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9827D8392E4D361300E0E311 /* SharedModels.swift */; };
 		9827D83B2E4D361300E0E311 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9827D8392E4D361300E0E311 /* SharedModels.swift */; };
@@ -54,9 +52,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		980F14B32D9315EB003C1255 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		9827D81E2E4D32F200E0E311 /* MayerMultipleWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MayerMultipleWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		9827D81F2E4D32F200E0E311 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		9827D8392E4D361300E0E311 /* SharedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedModels.swift; sourceTree = "<group>"; };
 		988F55BD2E5122C600F96FB1 /* MayerMultipleWidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MayerMultipleWidgetsExtension.entitlements; sourceTree = "<group>"; };
 		98C41A282D9218CE00B187EB /* MayerMultiple3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MayerMultiple3.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -116,8 +112,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9827D8212E4D32F200E0E311 /* SwiftUI.framework in Frameworks */,
-				9827D8202E4D32F200E0E311 /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -145,15 +139,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		980F14B02D9315EB003C1255 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				980F14B32D9315EB003C1255 /* SwiftUI.framework */,
-				9827D81F2E4D32F200E0E311 /* WidgetKit.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		98C41A1F2D9218CE00B187EB = {
 			isa = PBXGroup;
 			children = (
@@ -164,7 +149,6 @@
 				98C41A3C2D9218CF00B187EB /* MayerMultiple3Tests */,
 				98C41A462D9218CF00B187EB /* MayerMultiple3UITests */,
 				9827D8222E4D32F200E0E311 /* MayerMultipleWidgets */,
-				980F14B02D9315EB003C1255 /* Frameworks */,
 				98C41A292D9218CE00B187EB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -283,7 +267,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1640;
-				LastUpgradeCheck = 1640;
+				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					9827D81D2E4D32F200E0E311 = {
 						CreatedOnToolsVersion = 16.4;
@@ -527,6 +511,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -584,6 +569,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -601,7 +587,9 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"MayerMultiple3/Preview Content\"";
 				DEVELOPMENT_TEAM = MRCMSGDFRV;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MayerMultiple3/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Mayer Multiple";
@@ -645,7 +633,9 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"MayerMultiple3/Preview Content\"";
 				DEVELOPMENT_TEAM = MRCMSGDFRV;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MayerMultiple3/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Mayer Multiple";
