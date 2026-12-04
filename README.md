@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/v-0.0.1-blue)
 ![Status](https://img.shields.io/badge/status-pre--alpha-orange)
-![License](https://img.shields.io/badge/license-GNU%20GPL%20v3-green)
+![License](https://img.shields.io/badge/license-GNU%20AGPL%20v3-green)
 
 ![Mayer Multiple Banner](https://via.placeholder.com/1200x400.png?text=Mayer+Multiple+-+Sua+Ferramenta+de+Análise+do+Bitcoin) 
 *A Simple Tool to Analyze Bitcoin with the Mayer Multiple*
@@ -69,7 +69,9 @@ This project is open-source, and we welcome contributions from the Bitcoin commu
 
 ## 📜 License
 
-Mayer Multiple is open-source under the [GNU GPL v3 License](LICENSE). This means you can use, modify, and share the code, but any derivative work must also be open-source and free. See the [LICENSE](LICENSE) file for more details.
+Mayer Multiple is open-source under the [GNU Affero GPL v3 License](LICENSE). This means you can use, modify, and share the code, but any derivative work must also be open-source and free. See the [LICENSE](LICENSE) file for more details.
+
+Licenciado sob a GNU AGPL-3.0 — veja LICENSE.
 
 ---
 
@@ -88,7 +90,7 @@ ________________________________________
 
 ![Versão](https://img.shields.io/badge/versão-0.0.1-blue)
 ![Status](https://img.shields.io/badge/status-pré--alpha-orange)
-![Licença](https://img.shields.io/badge/licença-GNU%20GPL%20v3-green)
+![Licença](https://img.shields.io/badge/licença-GNU%20AGPL%20v3-green)
 
 ![Mayer Multiple Banner](https://via.placeholder.com/1200x400.png?text=Mayer+Multiple+-+Sua+Ferramenta+de+Análise+do+Bitcoin)  
 *Uma Ferramenta Simples para Analisar o Bitcoin com o Mayer Multiple*
@@ -155,7 +157,9 @@ Este projeto é open-source, e nós adoraríamos receber contribuições da comu
 
 ## 📜 Licença
 
-O Mayer Multiple é open-source sob a [Licença GNU GPL v3](LICENSE). Isso significa que você pode usar, modificar e compartilhar o código, mas qualquer trabalho derivado também deve ser open-source e gratuito. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+O Mayer Multiple é open-source sob a [Licença GNU AGPL v3](LICENSE). Isso significa que você pode usar, modificar e compartilhar o código, mas qualquer trabalho derivado também deve ser open-source e gratuito. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+Licenciado sob a GNU AGPL-3.0 — veja LICENSE.
 
 ---
 
